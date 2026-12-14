@@ -40,19 +40,5 @@ sister-court/
 └── README.md
 ```
 
-## Local Preview & GitHub Pages Deployment
 
-Because the app uses ES6 modules (`<script type="module">`), serve it over HTTP locally rather than opening via `file://`:
 
-```bash
-python -m http.server 8080
-```
-
-Then open `http://localhost:8080`.
-
-### Deploy to GitHub Pages
-
-1. Push the contents of `sister-court/` to a GitHub repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`.
-4. Save and share the generated URL with Shivani.
