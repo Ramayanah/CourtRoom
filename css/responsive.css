@@ -1,0 +1,86 @@
+/* ==========================================================================
+   THE SISTER COURT — Responsive Breakpoints (320px+ Mobile-First -> Desktop)
+   ========================================================================== */
+
+/* Ultra-compact phones (320px - 359px) */
+@media (max-width: 359px) {
+  .court-hud {
+    padding: 8px 10px 10px;
+  }
+
+  .hud-title {
+    font-size: 13px;
+  }
+
+  .hud-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .hud-meters {
+    gap: 8px;
+  }
+
+  .court-main {
+    padding: 12px 10px 24px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .dual-actions,
+  .final-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Larger phones & phablets (480px+) */
+@media (min-width: 480px) {
+  .docket-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .docket-item--wide {
+    grid-column: 1 / -1;
+  }
+
+  .verdict-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+/* Tablets & Desktops (640px+) */
+@media (min-width: 640px) {
+  .court-hud {
+    padding: 12px 20px 14px;
+  }
+
+  .court-main {
+    padding: 24px 20px 40px;
+  }
+
+  .charges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .punishments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .scanner-results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summons-hero {
+    padding: 28px 26px;
+  }
+}

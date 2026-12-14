@@ -1,0 +1,132 @@
+/* ==========================================================================
+   THE SISTER COURT — Animations (Mobile-Friendly & Reduced-Motion Aware)
+   ========================================================================== */
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    top: 16px;
+  }
+  50% {
+    top: calc(100% - 19px);
+  }
+}
+
+@keyframes giftWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+  40% {
+    transform: rotate(4deg) scale(1.03);
+  }
+  60% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  80% {
+    transform: rotate(2deg) scale(1.01);
+  }
+}
+
+@keyframes giftOpenPop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.14) translateY(-8px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen.is-active {
+  animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.court-seal {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.scanner-visual.is-scanning .scanner-ring {
+  animation: spinSlow 2.6s linear infinite;
+}
+
+.scanner-visual.is-scanning .scanner-beam {
+  animation: scanSweep 1.2s ease-in-out infinite;
+}
+
+.gift-box {
+  animation: giftWiggle 2.8s ease-in-out infinite;
+}
+
+.gift-box.is-opening {
+  animation: giftOpenPop 0.48s ease forwards;
+}
+
+.toast {
+  animation: toastSlide 0.25s ease-out both;
+}
+
+.charge-evidence.is-revealing {
+  animation: popIn 0.24s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

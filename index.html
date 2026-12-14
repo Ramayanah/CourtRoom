@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171020">
+  <meta name="description" content="THE SISTER COURT — SHIVANI vs. BHAIYA. Supreme Court of Sibling Justice.">
+  <title>THE SISTER COURT — Shivani vs. Bhaiya</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <!-- Google Fonts: Fredoka, Inter, DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--purple"></div>
+    <div class="ambient-orb ambient-orb--pink"></div>
+  </div>
+
+  <!-- Confetti Canvas (used on Screen 6) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Court Header / HUD -->
+  <header class="court-hud" id="court-hud">
+    <div class="hud-top-row">
+      <div class="hud-brand">
+        <img src="./assets/images/favicon.svg" alt="" class="hud-logo" width="28" height="28">
+        <div class="hud-brand-text">
+          <span class="hud-kicker">CASE #203-LP</span>
+          <span class="hud-title">SISTER COURT</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="achievements-btn" aria-label="View Achievements" title="Achievements">
+          <span aria-hidden="true">🏆</span>
+          <span class="badge-count" id="achievement-count">0/6</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="sound-toggle-btn" aria-label="Toggle sound effects" aria-pressed="true" title="Toggle Sound">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="restart-btn" aria-label="Restart court session" title="Restart Case">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Progress & Survival Meter -->
+    <div class="hud-meters">
+      <div class="step-progress" aria-label="Court progress">
+        <div class="step-progress-meta">
+          <span class="mono-label" id="step-label">STEP 1 / 6</span>
+          <span class="mono-label step-name" id="step-name">SUMMONS</span>
+        </div>
+        <div class="step-dots" id="step-dots" role="tablist" aria-label="Courtroom screens">
+          <button type="button" class="step-dot is-active" data-step="1" aria-label="Screen 1: Court Summons"></button>
+          <button type="button" class="step-dot" data-step="2" aria-label="Screen 2: Charges" disabled></button>
+          <button type="button" class="step-dot" data-step="3" aria-label="Screen 3: Defence" disabled></button>
+          <button type="button" class="step-dot" data-step="4" aria-label="Screen 4: Mood Scanner" disabled></button>
+          <button type="button" class="step-dot" data-step="5" aria-label="Screen 5: Punishment" disabled></button>
+          <button type="button" class="step-dot" data-step="6" aria-label="Screen 6: Surprise" disabled></button>
+        </div>
+      </div>
+
+      <div class="survival-meter" aria-live="polite">
+        <div class="survival-header">
+          <span class="mono-label">BHAIYA SURVIVAL</span>
+          <span class="mono-label survival-pct" id="survival-pct">100%</span>
+        </div>
+        <div class="survival-track">
+          <div class="survival-fill" id="survival-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Random Meme Generator Ticker -->
+    <div class="meme-ticker" id="meme-ticker">
+      <span class="meme-tag">LIVE MEMO</span>
+      <p class="meme-text" id="meme-text">Little Princess has entered the courtroom.</p>
+      <button type="button" class="meme-refresh-btn" id="meme-refresh-btn" aria-label="Next random meme" title="Next meme">
+        🎲
+      </button>
+    </div>
+  </header>
+
+  <!-- Main SPA Viewport -->
+  <main class="court-main" id="court-main">
+    <!-- SCREEN 1: COURT SUMMONS -->
+    <section class="screen is-active" id="screen-1" data-screen="1" aria-labelledby="screen-1-heading">
+      <div class="screen-inner summons-layout">
+        <div class="summons-hero card glow-card animate-pop-in">
+          <div class="seal-wrap">
+            <img src="./assets/images/court-seal.svg" alt="Supreme Court of Sibling Justice Seal" class="court-seal">
+            <span class="stamp-badge stamp-rotate">OFFICIAL SUMMONS</span>
+          </div>
+
+          <p class="subtitle-pill">Supreme Court of Sibling Justice</p>
+          <h1 id="screen-1-heading" class="hero-title">THE SISTER COURT</h1>
+          <div class="case-banner">
+            <span class="case-vs">SHIVANI vs. BHAIYA</span>
+            <p class="case-sub">THE CASE OF THE OVERPROTECTIVE AND IMMATURE ELDER BROTHER</p>
+          </div>
+
+          <dl class="docket-grid">
+            <div class="docket-item">
+              <dt>Accused</dt>
+              <dd>Bhaiya</dd>
+            </div>
+            <div class="docket-item">
+              <dt>Judge</dt>
+              <dd>Little Princess Shivani 👑</dd>
+            </div>
+            <div class="docket-item">
+              <dt>Age Difference</dt>
+              <dd>Only 2–3 years</dd>
+            </div>
+            <div class="docket-item">
+              <dt>Maturity Status</dt>
+              <dd class="status-danger">UNDER INVESTIGATION</dd>
+            </div>
+            <div class="docket-item docket-item--wide">
+              <dt>Bhaiya's Perspective</dt>
+              <dd>Still sees Shivani as a little child (even though she's growing up!)</dd>
+            </div>
+          </dl>
+
+          <div class="warning-box" role="note">
+            <span class="warning-icon" aria-hidden="true">⚖️</span>
+            <p>
+              "Your Honour, the accused is only 2–3 years older but behaves like a 200-year-old guardian.
+              He also refuses to accept that his Little Princess is growing up."
+            </p>
+          </div>
+        </div>
+
+        <div class="screen-cta-bar">
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="enter-court-btn">
+            <span>ENTER THE COURTROOM</span>
+            <span aria-hidden="true">🔨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CHARGES AGAINST BHAIYA -->
+    <section class="screen" id="screen-2" data-screen="2" aria-labelledby="screen-2-heading" hidden>
+      <div class="screen-inner">
+        <div class="screen-header">
+          <span class="mono-label">EXHIBIT A — CRIMINAL DOCKET</span>
+          <h2 id="screen-2-heading" class="screen-title">CHARGES AGAINST BHAIYA</h2>
+          <p class="screen-desc">
+            Tap each charge card to inspect the classified sibling evidence.
+            <span class="progress-chip" id="charges-progress">0 / 6 Inspected (min 3)</span>
+          </p>
+        </div>
+
+        <div class="charges-grid" id="charges-grid">
+          <!-- Populated dynamically by charges.js -->
+        </div>
+
+        <div class="screen-cta-bar dual-actions">
+          <button type="button" class="btn btn-secondary" data-nav="prev">← Back</button>
+          <button type="button" class="btn btn-primary" id="charges-next-btn" disabled>
+            HEAR BHAIYA'S DEFENCE →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: BHAIYA'S DEFENCE -->
+    <section class="screen" id="screen-3" data-screen="3" aria-labelledby="screen-3-heading" hidden>
+      <div class="screen-inner">
+        <div class="screen-header">
+          <span class="mono-label">CROSS-EXAMINATION</span>
+          <h2 id="screen-3-heading" class="screen-title">BHAIYA'S DEFENCE</h2>
+          <p class="screen-desc">
+            The accused has prepared 3 desperate excuses. Tap to overrule them, Your Honour!
+          </p>
+        </div>
+
+        <div class="defence-status-bar card">
+          <div>
+            <span class="mono-label">FAILED DEFENCES</span>
+            <div class="defence-counter" id="defence-counter">0 / 3</div>
+          </div>
+          <div class="defence-badge" id="defence-badge">LAWYER SWEATING 😅</div>
+        </div>
+
+        <div class="excuses-list" id="excuses-list">
+          <!-- Populated dynamically by defence.js -->
+        </div>
+
+        <div class="judge-ruling card" id="judge-ruling" aria-live="polite">
+          <span class="mono-label ruling-tag">JUDGE SHIVANI'S RULING</span>
+          <p class="ruling-text" id="ruling-text">
+            Waiting for Bhaiya to open his mouth and dig a deeper hole...
+          </p>
+        </div>
+
+        <div class="screen-cta-bar dual-actions">
+          <button type="button" class="btn btn-secondary" data-nav="prev">← Back</button>
+          <button type="button" class="btn btn-primary" id="defence-next-btn" disabled>
+            RUN MOOD SCANNER →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: SISTER MOOD SCANNER -->
+    <section class="screen" id="screen-4" data-screen="4" aria-labelledby="screen-4-heading" hidden>
+      <div class="screen-inner">
+        <div class="screen-header">
+          <span class="mono-label">FORENSIC VIBE CHECK</span>
+          <h2 id="screen-4-heading" class="screen-title">INITIATING LITTLE PRINCESS DIAGNOSTICS...</h2>
+          <p class="screen-desc">
+            Scanning courtroom energy levels and Bhaiya's current survival odds.
+          </p>
+        </div>
+
+        <div class="scanner-card card glow-card">
+          <div class="scanner-visual" id="scanner-visual">
+            <div class="scanner-ring"></div>
+            <div class="scanner-beam"></div>
+            <span class="scanner-emoji" id="scanner-emoji" aria-hidden="true">👑</span>
+          </div>
+
+          <div class="scanner-progress-wrap">
+            <div class="scanner-progress-meta">
+              <span class="mono-label" id="scanner-status-text">CALIBRATING ROYAL SENSORS...</span>
+              <span class="mono-label" id="scanner-pct">0%</span>
+            </div>
+            <div class="scanner-bar-track">
+              <div class="scanner-bar-fill" id="scanner-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="scanner-results" id="scanner-results" aria-live="polite">
+            <!-- Populated dynamically by scanner.js -->
+          </div>
+
+          <div class="scanner-warning" id="scanner-warning" hidden></div>
+
+          <div class="scanner-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="recheck-btn" disabled>
+              🔄 RECHECK DIAGNOSTICS
+            </button>
+          </div>
+
+          <p class="fictional-disclaimer">
+            * Strictly fictional courtroom entertainment — not a real emotional scan!
+          </p>
+        </div>
+
+        <div class="screen-cta-bar dual-actions">
+          <button type="button" class="btn btn-secondary" data-nav="prev">← Back</button>
+          <button type="button" class="btn btn-primary" id="scanner-next-btn" disabled>
+            CHOOSE PUNISHMENT →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: PUNISHMENT SELECTION -->
+    <section class="screen" id="screen-5" data-screen="5" aria-labelledby="screen-5-heading" hidden>
+      <div class="screen-inner">
+        <div class="screen-header">
+          <span class="mono-label">FINAL SENTENCING</span>
+          <h2 id="screen-5-heading" class="screen-title">THE LITTLE PRINCESS HAS THE FINAL WORD.</h2>
+          <p class="screen-desc">
+            Select one or more punishments for Bhaiya. No mercy required.
+          </p>
+        </div>
+
+        <div class="punishments-grid" id="punishments-grid">
+          <!-- Populated dynamically by punishment.js -->
+        </div>
+
+        <div class="selected-summary card" id="selected-summary" aria-live="polite">
+          <span class="mono-label">SELECTED SENTENCES (<span id="selected-count">0</span>)</span>
+          <div class="selected-chips" id="selected-chips">
+            <span class="muted-hint">Tap at least one punishment above, Your Honour.</span>
+          </div>
+        </div>
+
+        <div class="sentence-decree card glow-card" id="sentence-decree" hidden aria-live="polite">
+          <span class="stamp-badge">SENTENCE SEALED</span>
+          <h3 class="decree-title">OFFICIAL COURT ORDER</h3>
+          <p class="decree-text" id="decree-text"></p>
+        </div>
+
+        <div class="screen-cta-bar stack-mobile">
+          <button type="button" class="btn btn-accent btn-lg btn-block" id="confirm-sentence-btn" disabled>
+            CONFIRM MY SENTENCE ⚖️
+          </button>
+          <div class="dual-actions">
+            <button type="button" class="btn btn-secondary" data-nav="prev">← Back</button>
+            <button type="button" class="btn btn-primary" id="punishment-next-btn" disabled>
+              FINAL MESSAGE →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: SECRET SURPRISE -->
+    <section class="screen" id="screen-6" data-screen="6" aria-labelledby="screen-6-heading" hidden>
+      <div class="screen-inner surprise-layout">
+        <div class="screen-header">
+          <span class="mono-label">SEALED EXHIBIT — TOP SECRET</span>
+          <h2 id="screen-6-heading" class="screen-title">WAIT... THE COURT HAS ONE FINAL MESSAGE.</h2>
+        </div>
+
+        <!-- Locked Gift State -->
+        <div class="gift-stage card glow-card" id="gift-stage">
+          <button type="button" class="gift-box" id="gift-box" aria-label="Open sealed surprise gift box">
+            <span class="gift-lid">🎀</span>
+            <span class="gift-body">🎁</span>
+            <span class="gift-lock">🔒 SEALED FOR LITTLE PRINCESS</span>
+          </button>
+          <p class="gift-hint">Tap the gift or the button below to unseal the final exhibit.</p>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="open-surprise-btn">
+            OPEN YOUR SURPRISE ✨
+          </button>
+        </div>
+
+        <!-- Revealed Heartfelt Letter -->
+        <article class="letter-card card glow-card" id="letter-card" hidden aria-live="polite">
+          <div class="letter-header">
+            <span class="letter-crown" aria-hidden="true">👑</span>
+            <span class="mono-label">FROM BHAIYA TO LITTLE PRINCESS SHIVANI</span>
+          </div>
+
+          <div class="letter-body">
+            <p>Okay, Little Princess. Jokes aside...</p>
+            <p>I know sometimes I become dramatic for absolutely no reason, and sometimes I annoy you more than necessary.</p>
+            <p>I know I'm only 2–3 years older than you, but whenever I look at you, I still see that little kid I've always wanted to protect. 😂</p>
+            <p>You may be growing up, but in my eyes, you'll always be my Little Princess.</p>
+            <p>I may act like a child sometimes, but being your Bhaiya is something I'll always be proud of.</p>
+            <p>I love our silly arguments, your teasing, and all the little moments we share.</p>
+            <p>I'm genuinely sorry if I upset you.</p>
+            <p>No matter how much we argue, I'll always be there for you.</p>
+            <p class="letter-highlight">I love you, idiot. ❤️</p>
+            <p class="letter-sign">— Your permanently annoying Bhaiya.</p>
+          </div>
+
+          <div class="verdict-box" id="verdict-box">
+            <h3 class="verdict-question">GRANT BHAIYA ONE MORE CHANCE?</h3>
+            <p class="verdict-note">Zero pressure, Your Honour. Both rulings are respected by the court.</p>
+            <div class="verdict-buttons">
+              <button type="button" class="btn btn-primary btn-lg" id="verdict-yes-btn">
+                YES, ONE CHANCE 💛
+              </button>
+              <button type="button" class="btn btn-danger btn-lg" id="verdict-no-btn">
+                NO, STAY COOKED 💀
+              </button>
+            </div>
+            <div class="verdict-result" id="verdict-result" hidden aria-live="polite"></div>
+          </div>
+
+          <div class="final-actions">
+            <button type="button" class="btn btn-secondary" data-nav="prev">← Back</button>
+            <button type="button" class="btn btn-outline" id="replay-court-btn">↺ Replay The Sister Court</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer with Hidden Secret Button -->
+  <footer class="court-footer">
+    <p class="footer-note">
+      THE SISTER COURT • Est. 2–3 Years After Bhaiya • All Rights Reserved to Little Princess Shivani
+    </p>
+    <button type="button" class="secret-btn" id="secret-btn" aria-label="Secret button">
+      DO NOT PRESS
+    </button>
+  </footer>
+
+  <!-- Toast Container (Memes, Achievements, Secret Button) -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Achievements Modal -->
+  <div class="modal-backdrop" id="achievements-modal" role="dialog" aria-modal="true" aria-labelledby="achievements-title" hidden>
+    <div class="modal-card card">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label">SIBLING JUSTICE TROPHIES</span>
+          <h2 id="achievements-title" class="modal-title">COURT ACHIEVEMENTS</h2>
+        </div>
+        <button type="button" class="icon-btn" id="close-achievements-btn" aria-label="Close achievements">✕</button>
+      </div>
+      <div class="achievements-list" id="achievements-list">
+        <!-- Populated by achievements.js -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

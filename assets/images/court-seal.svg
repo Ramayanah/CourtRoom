@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="sealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C28BFF"/>
+      <stop offset="55%" stop-color="#FF82C6"/>
+      <stop offset="100%" stop-color="#FFE49A"/>
+    </linearGradient>
+    <linearGradient id="innerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2B2038"/>
+      <stop offset="100%" stop-color="#171020"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="55" fill="url(#innerBg)" stroke="url(#sealGrad)" stroke-width="4"/>
+  <circle cx="60" cy="60" r="46" stroke="#C28BFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
+  <!-- Crown for Little Princess -->
+  <path d="M38 45L45 30L60 40L75 30L82 45H38Z" fill="#FFE49A" stroke="#FF82C6" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="45" cy="27" r="2.5" fill="#FF82C6"/>
+  <circle cx="60" cy="24" r="3" fill="#FFE49A"/>
+  <circle cx="75" cy="27" r="2.5" fill="#FF82C6"/>
+  <!-- Scales / Gavel motif -->
+  <path d="M36 58H84" stroke="#F8EFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 52V84" stroke="#C28BFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 84H74" stroke="#C28BFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 58L32 72H44L38 58Z" fill="#FF82C6" opacity="0.85"/>
+  <path d="M82 58L76 72H88L82 58Z" fill="#C28BFF" opacity="0.85"/>
+  <circle cx="60" cy="58" r="4" fill="#FFE49A"/>
+</svg>
